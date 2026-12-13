@@ -1,7 +1,5 @@
 # Pin-to-Pin Wiring Table (`TRFC-GW-PI4-01`)
 
-Generated directly from `design.json` for **Raspberry Pi 4 Model B + Waveshare RS485 CAN HAT (B)**.
-Official HAT reference: https://www.waveshare.com/wiki/RS485_CAN_HAT_(B)
 
 ## 1. Inter-Board & Fieldbus Net Table
 
