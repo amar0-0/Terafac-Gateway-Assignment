@@ -1,0 +1,20 @@
+* 24V DC Input -> Surge Clamp -> Buck Equivalent -> 5V -> 3.3V Rail
+.title Power Rail Transient Simulation (24V -> 5V -> 3.3V)
+V24 vin_raw 0 PWL(0 0 0.2m 24 5m 24)
+Rfuse vin_raw vin_prot 0.15
+* Resistor placeholder only (Rclamp=1M); SMBJ28A surge clamping is NOT simulated
+Rclamp vin_prot 0 1e6
+Cin vin_prot 0 22u
+* Buck regulator closed-loop averaged switch model with 0.8ms soft-start (target 5.0V @ 1.5A load)
+Bbuck sw_avg 0 V = min(V(vin_prot), max(0, 5.02 * min(1.0, time/0.8m) + 2.5*(5.0 * min(1.0, time/0.8m) - V(v5))))
+Rl1 sw_avg sw_l 0.05
+L1 sw_l v5 10u
+C5 v5 0 47u IC=0
+Rload5 v5 0 3.33
+* 3.3V LDO Stage for HAT logic (SC16IS752, MCP2515, SP3485)
+Bldo v33_int 0 V = max(0, min(V(v5) - 0.3, 3.3))
+Rldo v33_int v33 0.1
+C33 v33 0 10u IC=0
+Rload33 v33 0 16.5
+.tran 10u 5m
+.end

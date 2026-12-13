@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terafac Robotics Gateway — 3D Digital Twin</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-sim">SIMULATED ON HOST</span>
+      <h1>Terafac Robotics Communication Gateway</h1>
+      <span id="project-code" class="subtitle">Loading design.json...</span>
+    </div>
+    <div class="ws-pill" id="ws-status">
+      <span class="dot offline" id="ws-dot"></span>
+      <span id="ws-text">WS Connecting...</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel left-panel">
+      <section class="card">
+        <h2>3D View Controls</h2>
+        <div class="row">
+          <button id="btn-explode" class="btn">Exploded View: OFF</button>
+          <button id="btn-lid" class="btn">Hide Lid</button>
+          <button id="btn-labels" class="btn">Labels: ON</button>
+          <button id="btn-reset-cam" class="btn">Reset Cam</button>
+        </div>
+        <label class="slider-row">
+          <span>Explode Amount</span>
+          <input type="range" id="explode-slider" min="0" max="100" value="0" />
+        </label>
+        <p class="hint">Drag to rotate, scroll to zoom, right-drag to pan. Transparent lid never blocks clicks on inner parts.</p>
+      </section>
+
+      <section class="card">
+        <h2>Live Gateway Setup</h2>
+        <select id="setup-select">
+          <option value="setup1">Setup 1: ENIP Adapter ↔ Modbus TCP</option>
+          <option value="setup2">Setup 2: ENIP Scanner ↔ Modbus TCP</option>
+          <option value="setup3">Setup 3: ENIP Adapter ↔ Modbus RTU (socket://)</option>
+        </select>
+        <div class="led-strip" id="led-strip" title="Virtual WebSocket telemetry indicators (not physical HAT LEDs)">
+          <div class="led-item"><span class="led" id="ui-LED1"></span>PWR</div>
+          <div class="led-item"><span class="led" id="ui-LED2"></span>ENIP</div>
+          <div class="led-item"><span class="led" id="ui-LED3"></span>MB_TCP</div>
+          <div class="led-item"><span class="led" id="ui-LED4"></span>MB_RTU</div>
+          <div class="led-item"><span class="led" id="ui-LED5"></span>FAULT</div>
+        </div>
+        <p class="hint">LED1-LED5 are virtual telemetry indicators (not physical HAT parts).</p>
+      </section>
+
+      <section class="card">
+        <h2>Send Job / Fault / Recovery</h2>
+        <div class="form-grid">
+          <label>Job ID <input type="number" id="in-job-id" value="101" min="1" max="65535" /></label>
+          <label>Op
+            <select id="in-job-op">
+              <option value="1">1: PICK_PLACE</option>
+              <option value="2">2: HOME</option>
+              <option value="3">3: FORCE_FAULT</option>
+            </select>
+          </label>
+          <label>Speed <input type="number" id="in-speed" value="300" min="10" max="1000" /></label>
+          <label>Target X <input type="number" id="in-x" value="1200" min="0" max="5000" /></label>
+        </div>
+        <div class="row">
+          <button id="btn-send-job" class="btn primary">Send Job</button>
+          <button id="btn-drop-link" class="btn danger">Drop Link</button>
+          <button id="btn-recover-link" class="btn ok">Recover</button>
+          <button id="btn-restart-gw" class="btn warn">Restart GW</button>
+        </div>
+        <div class="latency-box" id="latency-box">Latency: waiting for jobs...</div>
+      </section>
+
+      <section class="card">
+        <h2>Live Event Stream (WebSocket)</h2>
+        <div id="event-log" class="event-log"></div>
+      </section>
+    </aside>
+
+    <section class="viewport-wrap">
+      <div id="canvas-container"></div>
+      <div id="hover-tip" class="hover-tip hidden"></div>
+    </section>
+
+    <aside class="panel right-panel">
+      <section class="card" id="inspector-card">
+        <h2>Component Inspector</h2>
+        <div id="inspector-body" class="inspector-body">
+          <p class="hint">Click any component, connector, PCB, LED, enclosure base, or wire in 3D (or below) to highlight it and inspect its details from <code>design.json</code>.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>All Selectable Items</h2>
+        <div id="parts-chips" class="chips-wrap"></div>
+      </section>
+
+      <section class="card">
+        <h2>Unified 16-Word Register Map</h2>
+        <div class="table-wrap">
+          <table id="reg-table">
+            <thead>
+              <tr><th>HR</th><th>Name</th><th>Value</th><th>Dir</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

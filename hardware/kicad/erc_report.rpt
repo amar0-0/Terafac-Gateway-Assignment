@@ -1,0 +1,30 @@
+ERC report (2026-12-14T02:08:21, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[lib_symbol_issues]: The current configuration does not include the symbol library 'TRFC'
+    ; warning
+    @(91.44 mm, 264.16 mm): Symbol U1 [BCM2711_RPi4_Core]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'TRFC'
+    ; warning
+    @(320.04 mm, 111.76 mm): Symbol BRD2 [Waveshare_RS485_CAN_HAT_B]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'TRFC'
+    ; warning
+    @(218.44 mm, 264.16 mm): Symbol U2 [BCM54213PE_PHY]
+[lib_symbol_mismatch]: Symbol 'SP3485EN' doesn't match copy in library 'Interface_UART'
+    ; warning
+    @(375.92 mm, 187.96 mm): Symbol U4 [SP3485EN]
+
+***** Sheet /Proposed, not validated/
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(76.20 mm, 193.04 mm): Symbol U3 Pin 14 [SDA/VSS, Bidirectional, Line]
+    @(20.32 mm, 40.64 mm): Symbol #FLG0002 Pin 1 [Power output, Line]
+
+ ** ERC messages: 5  Errors 0  Warnings 5
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

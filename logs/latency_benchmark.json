@@ -1,0 +1,34 @@
+{
+  "jobs_per_setup": 105,
+  "status": "SIMULATED_ON_HOST",
+  "setup1_enip_adapter_modbus_tcp": {
+    "count": 105,
+    "failures": 0,
+    "timeouts": 0,
+    "io_errors": 0,
+    "min_ms": 3.208,
+    "avg_ms": 10.721,
+    "p95_ms": 16.457,
+    "max_ms": 17.039
+  },
+  "setup2_enip_scanner_modbus_tcp": {
+    "count": 105,
+    "failures": 0,
+    "timeouts": 0,
+    "io_errors": 0,
+    "min_ms": 22.634,
+    "avg_ms": 52.863,
+    "p95_ms": 79.053,
+    "max_ms": 82.678
+  },
+  "setup3_enip_adapter_modbus_rtu": {
+    "count": 105,
+    "failures": 0,
+    "timeouts": 0,
+    "io_errors": 0,
+    "min_ms": 2.679,
+    "avg_ms": 3.342,
+    "p95_ms": 3.784,
+    "max_ms": 4.151
+  }
+}

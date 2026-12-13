@@ -1,0 +1,119 @@
+{
+  "status": "SIMULATED_ON_HOST",
+  "setups": {
+    "setup1_enip_adapter_modbus_tcp": {
+      "job_101_states": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "job_101_final": {
+        "ack_seq": 1,
+        "ack_job_id": 101,
+        "job_state": 3,
+        "progress_pct": 100,
+        "fault_code": 0,
+        "stale_flags": 0,
+        "actual_x": 1250,
+        "status_heartbeat": 72
+      },
+      "job_102_fault_states": [
+        3,
+        1,
+        2,
+        4
+      ],
+      "job_102_final": {
+        "ack_seq": 2,
+        "ack_job_id": 102,
+        "job_state": 4,
+        "progress_pct": 50,
+        "fault_code": 1,
+        "stale_flags": 0,
+        "actual_x": 250,
+        "status_heartbeat": 103
+      },
+      "latency_ms": {
+        "count": 2,
+        "min_ms": 21.166,
+        "avg_ms": 23.97,
+        "max_ms": 26.773
+      }
+    },
+    "setup2_enip_scanner_modbus_tcp": {
+      "job_201_states": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "job_201_final": {
+        "ack_seq": 1,
+        "ack_job_id": 201,
+        "job_state": 3,
+        "progress_pct": 100,
+        "fault_code": 0,
+        "stale_flags": 0,
+        "actual_x": 1800,
+        "status_heartbeat": 40
+      },
+      "latency_ms": {
+        "count": 1,
+        "min_ms": 97.855,
+        "avg_ms": 97.855,
+        "max_ms": 97.855
+      }
+    },
+    "setup3_enip_adapter_modbus_rtu": {
+      "job_301_states": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "job_301_final": {
+        "ack_seq": 1,
+        "ack_job_id": 301,
+        "job_state": 3,
+        "progress_pct": 100,
+        "fault_code": 0,
+        "stale_flags": 0,
+        "actual_x": 950,
+        "status_heartbeat": 6331
+      },
+      "sample_rtu_frames_hex": [
+        [
+          "TX",
+          "011000000008100000000000000000000000000000000019cd"
+        ],
+        [
+          "RX",
+          "011000000008c1cf"
+        ],
+        [
+          "TX",
+          "010300080008c5ce"
+        ],
+        [
+          "RX",
+          "0103100000000000000000000000000000001a6592"
+        ],
+        [
+          "TX",
+          "010300080008c5ce"
+        ],
+        [
+          "RX",
+          "0103100000000000000000000000000000004d246c"
+        ]
+      ],
+      "latency_ms": {
+        "count": 1,
+        "min_ms": 11.961,
+        "avg_ms": 11.961,
+        "max_ms": 11.961
+      }
+    }
+  }
+}

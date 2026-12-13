@@ -1,0 +1,1 @@
+146fb13abb998fe2ec70d7c3fc50f531f04f004af88461befda34589f05c9c04  terafac-gateway-pi4-arm64.tar.gz

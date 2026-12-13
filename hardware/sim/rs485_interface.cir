@@ -1,0 +1,16 @@
+* SP3485 RS-485 Differential Driver + 120R Termination + Fail-Safe Bias + SM712 Cap @ 921.6 kbps
+.title RS-485 Differential Interface Simulation (J3 A/B)
+Vdrv_p tx_p 0 PULSE(0 3.3 0.2u 10n 10n 0.54u 1.085u)
+Vdrv_n tx_n 0 PULSE(3.3 0 0.2u 10n 10n 0.54u 1.085u)
+Rdrv_a tx_p bus_a 15
+Rdrv_b tx_n bus_b 15
+* 120-ohm line termination + SM712 TVS capacitance (75pF)
+Rterm bus_a bus_b 120
+Ctvs_a bus_a 0 75p
+Ctvs_b bus_b 0 75p
+* Fail-safe bias (560R to 3.3V on A, 560R to GND on B)
+V33 v33 0 3.3
+Rbias_a v33 bus_a 560
+Rbias_b bus_b 0 560
+.tran 5n 4u
+.end

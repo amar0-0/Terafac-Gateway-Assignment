@@ -1,0 +1,9 @@
+* 3.3V Power-On RC Reset Delay Simulation (for MCP2515 / SC16IS752 / MCU NRST)
+.title Power-On Reset Supervisor Simulation
+V33 vdd 0 PWL(0 0 1m 3.3 25m 3.3)
+Rpu vdd nrst 10k
+Crst nrst 0 1u IC=0
+* Schmitt buffer reset-out (active high RUN when V(nrst) > 1.8V)
+Brun run_ok 0 V = (V(nrst) > 1.8) ? 3.3 : 0
+.tran 50u 25m
+.end

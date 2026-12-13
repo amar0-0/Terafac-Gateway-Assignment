@@ -1,0 +1,5 @@
+ethernetip2==1.1.2.1
+pymodbus==3.16.3
+pyserial==3.5
+websockets==17.4
+dpkt==1.9.8

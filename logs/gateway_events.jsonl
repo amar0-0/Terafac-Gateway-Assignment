@@ -1,0 +1,11 @@
+{"ts": 1797171330.264526, "mono": 114648.343, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797171330.456067, "mono": 114648.531, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 1, "job_id": 101, "job_op": 1, "speed": 300}
+{"ts": 1797171330.481424, "mono": 114648.562, "event": "latency_sample", "cmd_seq": 1, "rtt_ms": 26.773, "source": "modbus_tcp"}
+{"ts": 1797171330.710092, "mono": 114648.781, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 2, "job_id": 102, "job_op": 3, "speed": 150}
+{"ts": 1797171330.729003, "mono": 114648.812, "event": "latency_sample", "cmd_seq": 2, "rtt_ms": 21.166, "source": "modbus_tcp"}
+{"ts": 1797171331.062813, "mono": 114649.14, "event": "enip_link_up"}
+{"ts": 1797171331.337507, "mono": 114649.421, "event": "cmd_forwarded", "source": "modbus_tcp", "cmd_seq": 1, "job_id": 201, "job_op": 1, "speed": 450}
+{"ts": 1797171331.43424, "mono": 114649.515, "event": "latency_sample", "cmd_seq": 1, "rtt_ms": 97.855, "source": "enip"}
+{"ts": 1797171331.877909, "mono": 114649.953, "event": "modbus_link_up", "bus": "modbus_rtu"}
+{"ts": 1797171332.125158, "mono": 114650.203, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 1, "job_id": 301, "job_op": 2, "speed": 200}
+{"ts": 1797171332.13517, "mono": 114650.218, "event": "latency_sample", "cmd_seq": 1, "rtt_ms": 11.961, "source": "modbus_rtu"}

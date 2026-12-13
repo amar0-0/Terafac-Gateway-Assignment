@@ -1,0 +1,23 @@
+{
+  "simulator": "KiCad ngspice.dll (real SPICE transient solver)",
+  "simulations": {
+    "power_rail": {
+      "vin_final_v": 24.0,
+      "v5_final_v": 4.984,
+      "v33_final_v": 3.28,
+      "v5_overshoot_v": 5.041,
+      "surge_clamping_simulated": false,
+      "note": "D2 (SMBJ28A) is a 1M resistor placeholder; surge clamping is NOT simulated."
+    },
+    "reset_supervisor": {
+      "vdd_final_v": 3.3,
+      "nrst_final_v": 3.015,
+      "reset_release_delay_ms": 8.425
+    },
+    "rs485_interface": {
+      "vdiff_max_v": 2.654,
+      "vdiff_min_v": -2.515,
+      "rs485_spec_met_gt_1_5v": true
+    }
+  }
+}

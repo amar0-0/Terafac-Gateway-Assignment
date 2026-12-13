@@ -1,0 +1,338 @@
+{"ts": 1797169248.673247, "mono": 112566.75, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797169248.861131, "mono": 112566.937, "event": "mode_started", "mode": "setup1", "reset_state": true}
+{"ts": 1797169249.37318, "mono": 112567.453, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 1, "job_id": 101, "job_op": 1, "speed": 300}
+{"ts": 1797169249.378193, "mono": 112567.453, "event": "latency_sample", "cmd_seq": 1, "rtt_ms": 0.0, "source": "modbus_tcp"}
+{"ts": 1797169249.858832, "mono": 112567.937, "event": "user_dropped_link", "mode": "setup1"}
+{"ts": 1797169250.297586, "mono": 112568.375, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797169250.342984, "mono": 112568.421, "event": "stale_state_changed", "stale_flags": 0, "fault_code": 3}
+{"ts": 1797169250.384607, "mono": 112568.468, "event": "stale_state_changed", "stale_flags": 2, "fault_code": 5}
+{"ts": 1797169250.504511, "mono": 112568.578, "event": "gateway_boot", "restored_last_seq": 1, "restart_hold_active": true}
+{"ts": 1797169250.708597, "mono": 112568.781, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797169250.912587, "mono": 112568.984, "event": "mode_started", "mode": "setup1", "reset_state": false}
+{"ts": 1797169251.723966, "mono": 112569.796, "event": "modbus_io_error", "bus": "modbus_tcp", "error": "Modbus Error: [Input/Output] No response received after 1 retries, continue with next request"}
+{"ts": 1797169251.724962, "mono": 112569.796, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 10}
+{"ts": 1797169251.865401, "mono": 112569.937, "event": "gateway_boot", "restored_last_seq": 1, "restart_hold_active": true}
+{"ts": 1797169252.05577, "mono": 112570.14, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797169252.244674, "mono": 112570.328, "event": "mode_started", "mode": "setup1", "reset_state": false}
+{"ts": 1797169334.138135, "mono": 112652.218, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797169334.326039, "mono": 112652.406, "event": "mode_started", "mode": "setup1", "reset_state": true}
+{"ts": 1797169334.73427, "mono": 112652.812, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 1, "job_id": 101, "job_op": 1, "speed": 300}
+{"ts": 1797169334.737743, "mono": 112652.812, "event": "latency_sample", "cmd_seq": 1, "rtt_ms": 0.0, "source": "modbus_tcp"}
+{"ts": 1797169335.183339, "mono": 112653.265, "event": "user_dropped_link", "mode": "setup1"}
+{"ts": 1797169335.622584, "mono": 112653.703, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797169335.634465, "mono": 112653.718, "event": "stale_state_changed", "stale_flags": 0, "fault_code": 3}
+{"ts": 1797169335.696928, "mono": 112653.781, "event": "stale_state_changed", "stale_flags": 2, "fault_code": 5}
+{"ts": 1797169335.79664, "mono": 112653.875, "event": "gateway_boot", "restored_last_seq": 1, "restart_hold_active": true}
+{"ts": 1797169335.997155, "mono": 112654.078, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797169336.187349, "mono": 112654.265, "event": "mode_started", "mode": "setup1", "reset_state": false}
+{"ts": 1797169337.060868, "mono": 112655.14, "event": "modbus_io_error", "bus": "modbus_tcp", "error": "Modbus Error: [Input/Output] No response received after 1 retries, continue with next request"}
+{"ts": 1797169337.060868, "mono": 112655.14, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 10}
+{"ts": 1797169337.216635, "mono": 112655.296, "event": "gateway_boot", "restored_last_seq": 1, "restart_hold_active": true}
+{"ts": 1797169337.417097, "mono": 112655.5, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797169337.618243, "mono": 112655.703, "event": "mode_started", "mode": "setup1", "reset_state": false}
+{"ts": 1797169338.427672, "mono": 112656.5, "event": "modbus_io_error", "bus": "modbus_tcp", "error": "Modbus Error: [Input/Output] No response received after 1 retries, continue with next request"}
+{"ts": 1797169338.42883, "mono": 112656.5, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 10}
+{"ts": 1797169338.78791, "mono": 112656.859, "event": "modbus_link_up", "bus": "modbus_rtu"}
+{"ts": 1797169497.117784, "mono": 112815.187, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797169497.30079, "mono": 112815.375, "event": "mode_started", "mode": "setup1", "reset_state": true}
+{"ts": 1797169550.483547, "mono": 112868.562, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 1, "job_id": 101, "job_op": 1, "speed": 300}
+{"ts": 1797169550.51128, "mono": 112868.593, "event": "latency_sample", "cmd_seq": 1, "rtt_ms": 31.0, "source": "modbus_tcp"}
+{"ts": 1797169552.520206, "mono": 112870.593, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 2, "job_id": 101, "job_op": 1, "speed": 300}
+{"ts": 1797169552.531684, "mono": 112870.609, "event": "latency_sample", "cmd_seq": 2, "rtt_ms": 16.0, "source": "modbus_tcp"}
+{"ts": 1797169583.809894, "mono": 112901.89, "event": "enip_link_up"}
+{"ts": 1797169584.068614, "mono": 112902.14, "event": "mode_started", "mode": "setup2", "reset_state": true}
+{"ts": 1797169880.04203, "mono": 113198.125, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797169880.22372, "mono": 113198.296, "event": "mode_started", "mode": "setup1", "reset_state": true}
+{"ts": 1797170642.556309, "mono": 113960.64, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797170642.745279, "mono": 113960.828, "event": "mode_started", "mode": "setup1", "reset_state": true}
+{"ts": 1797170671.65628, "mono": 113989.734, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 1, "job_id": 1001, "job_op": 1, "speed": 300}
+{"ts": 1797170671.684507, "mono": 113989.765, "event": "latency_sample", "cmd_seq": 1, "rtt_ms": 30.085, "source": "modbus_tcp"}
+{"ts": 1797170672.098509, "mono": 113990.171, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 2, "job_id": 1002, "job_op": 1, "speed": 300}
+{"ts": 1797170672.126934, "mono": 113990.203, "event": "latency_sample", "cmd_seq": 2, "rtt_ms": 29.819, "source": "modbus_tcp"}
+{"ts": 1797170672.538866, "mono": 113990.609, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 3, "job_id": 1003, "job_op": 1, "speed": 300}
+{"ts": 1797170672.543593, "mono": 113990.625, "event": "latency_sample", "cmd_seq": 3, "rtt_ms": 5.64, "source": "modbus_tcp"}
+{"ts": 1797170672.981792, "mono": 113991.062, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 4, "job_id": 1004, "job_op": 1, "speed": 300}
+{"ts": 1797170673.006617, "mono": 113991.078, "event": "latency_sample", "cmd_seq": 4, "rtt_ms": 25.517, "source": "modbus_tcp"}
+{"ts": 1797170673.3987, "mono": 113991.468, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 5, "job_id": 1005, "job_op": 1, "speed": 300}
+{"ts": 1797170673.419515, "mono": 113991.5, "event": "latency_sample", "cmd_seq": 5, "rtt_ms": 22.575, "source": "modbus_tcp"}
+{"ts": 1797170673.843649, "mono": 113991.921, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 6, "job_id": 1006, "job_op": 1, "speed": 300}
+{"ts": 1797170673.848938, "mono": 113991.921, "event": "latency_sample", "cmd_seq": 6, "rtt_ms": 6.768, "source": "modbus_tcp"}
+{"ts": 1797170674.283643, "mono": 113992.359, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 7, "job_id": 1007, "job_op": 1, "speed": 300}
+{"ts": 1797170674.286664, "mono": 113992.359, "event": "latency_sample", "cmd_seq": 7, "rtt_ms": 5.029, "source": "modbus_tcp"}
+{"ts": 1797170674.700113, "mono": 113992.781, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 8, "job_id": 1008, "job_op": 1, "speed": 300}
+{"ts": 1797170674.703266, "mono": 113992.781, "event": "latency_sample", "cmd_seq": 8, "rtt_ms": 4.937, "source": "modbus_tcp"}
+{"ts": 1797170675.140623, "mono": 113993.218, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 9, "job_id": 1009, "job_op": 1, "speed": 300}
+{"ts": 1797170675.143719, "mono": 113993.218, "event": "latency_sample", "cmd_seq": 9, "rtt_ms": 4.005, "source": "modbus_tcp"}
+{"ts": 1797170675.554885, "mono": 113993.625, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 10, "job_id": 1010, "job_op": 1, "speed": 300}
+{"ts": 1797170675.558417, "mono": 113993.64, "event": "latency_sample", "cmd_seq": 10, "rtt_ms": 4.923, "source": "modbus_tcp"}
+{"ts": 1797170675.993928, "mono": 113994.078, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 11, "job_id": 1011, "job_op": 1, "speed": 300}
+{"ts": 1797170676.000005, "mono": 113994.078, "event": "latency_sample", "cmd_seq": 11, "rtt_ms": 6.326, "source": "modbus_tcp"}
+{"ts": 1797170676.414699, "mono": 113994.484, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 12, "job_id": 1012, "job_op": 1, "speed": 300}
+{"ts": 1797170676.417941, "mono": 113994.5, "event": "latency_sample", "cmd_seq": 12, "rtt_ms": 7.14, "source": "modbus_tcp"}
+{"ts": 1797170676.827292, "mono": 113994.906, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 13, "job_id": 1013, "job_op": 1, "speed": 300}
+{"ts": 1797170676.831648, "mono": 113994.906, "event": "latency_sample", "cmd_seq": 13, "rtt_ms": 6.717, "source": "modbus_tcp"}
+{"ts": 1797170677.242531, "mono": 113995.312, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 14, "job_id": 1014, "job_op": 1, "speed": 300}
+{"ts": 1797170677.245799, "mono": 113995.328, "event": "latency_sample", "cmd_seq": 14, "rtt_ms": 5.697, "source": "modbus_tcp"}
+{"ts": 1797170677.682748, "mono": 113995.765, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 15, "job_id": 1015, "job_op": 1, "speed": 300}
+{"ts": 1797170677.684783, "mono": 113995.765, "event": "latency_sample", "cmd_seq": 15, "rtt_ms": 4.442, "source": "modbus_tcp"}
+{"ts": 1797170678.125528, "mono": 113996.203, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 16, "job_id": 1016, "job_op": 1, "speed": 300}
+{"ts": 1797170678.145914, "mono": 113996.218, "event": "latency_sample", "cmd_seq": 16, "rtt_ms": 23.05, "source": "modbus_tcp"}
+{"ts": 1797170678.539042, "mono": 113996.609, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 17, "job_id": 1017, "job_op": 1, "speed": 300}
+{"ts": 1797170678.557681, "mono": 113996.64, "event": "latency_sample", "cmd_seq": 17, "rtt_ms": 19.788, "source": "modbus_tcp"}
+{"ts": 1797170679.00267, "mono": 113997.078, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 18, "job_id": 1018, "job_op": 1, "speed": 300}
+{"ts": 1797170679.006253, "mono": 113997.078, "event": "latency_sample", "cmd_seq": 18, "rtt_ms": 3.621, "source": "modbus_tcp"}
+{"ts": 1797170679.399598, "mono": 113997.484, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 19, "job_id": 1019, "job_op": 1, "speed": 300}
+{"ts": 1797170679.43036, "mono": 113997.5, "event": "latency_sample", "cmd_seq": 19, "rtt_ms": 31.915, "source": "modbus_tcp"}
+{"ts": 1797170679.835973, "mono": 113997.906, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 20, "job_id": 1020, "job_op": 1, "speed": 300}
+{"ts": 1797170679.862029, "mono": 113997.937, "event": "latency_sample", "cmd_seq": 20, "rtt_ms": 26.838, "source": "modbus_tcp"}
+{"ts": 1797170680.302619, "mono": 113998.375, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 21, "job_id": 1021, "job_op": 1, "speed": 300}
+{"ts": 1797170680.332448, "mono": 113998.406, "event": "latency_sample", "cmd_seq": 21, "rtt_ms": 31.334, "source": "modbus_tcp"}
+{"ts": 1797170680.766379, "mono": 113998.843, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 22, "job_id": 1022, "job_op": 1, "speed": 300}
+{"ts": 1797170680.768928, "mono": 113998.843, "event": "latency_sample", "cmd_seq": 22, "rtt_ms": 3.537, "source": "modbus_tcp"}
+{"ts": 1797170681.180813, "mono": 113999.265, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 23, "job_id": 1023, "job_op": 1, "speed": 300}
+{"ts": 1797170681.185338, "mono": 113999.265, "event": "latency_sample", "cmd_seq": 23, "rtt_ms": 7.777, "source": "modbus_tcp"}
+{"ts": 1797170681.593282, "mono": 113999.671, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 24, "job_id": 1024, "job_op": 1, "speed": 300}
+{"ts": 1797170681.620391, "mono": 113999.703, "event": "latency_sample", "cmd_seq": 24, "rtt_ms": 28.114, "source": "modbus_tcp"}
+{"ts": 1797170682.056466, "mono": 114000.14, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 25, "job_id": 1025, "job_op": 1, "speed": 300}
+{"ts": 1797170682.059468, "mono": 114000.14, "event": "latency_sample", "cmd_seq": 25, "rtt_ms": 3.77, "source": "modbus_tcp"}
+{"ts": 1797170682.443515, "mono": 114000.515, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 26, "job_id": 1026, "job_op": 1, "speed": 300}
+{"ts": 1797170682.466541, "mono": 114000.546, "event": "latency_sample", "cmd_seq": 26, "rtt_ms": 24.867, "source": "modbus_tcp"}
+{"ts": 1797170682.88181, "mono": 114000.953, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 27, "job_id": 1027, "job_op": 1, "speed": 300}
+{"ts": 1797170682.902382, "mono": 114000.984, "event": "latency_sample", "cmd_seq": 27, "rtt_ms": 23.306, "source": "modbus_tcp"}
+{"ts": 1797170683.323152, "mono": 114001.406, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 28, "job_id": 1028, "job_op": 1, "speed": 300}
+{"ts": 1797170683.326702, "mono": 114001.406, "event": "latency_sample", "cmd_seq": 28, "rtt_ms": 4.652, "source": "modbus_tcp"}
+{"ts": 1797170683.71501, "mono": 114001.796, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 29, "job_id": 1029, "job_op": 1, "speed": 300}
+{"ts": 1797170683.718347, "mono": 114001.796, "event": "latency_sample", "cmd_seq": 29, "rtt_ms": 5.588, "source": "modbus_tcp"}
+{"ts": 1797170684.12565, "mono": 114002.203, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 30, "job_id": 1030, "job_op": 1, "speed": 300}
+{"ts": 1797170684.128651, "mono": 114002.203, "event": "latency_sample", "cmd_seq": 30, "rtt_ms": 4.666, "source": "modbus_tcp"}
+{"ts": 1797170684.544319, "mono": 114002.625, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 31, "job_id": 1031, "job_op": 1, "speed": 300}
+{"ts": 1797170684.545636, "mono": 114002.625, "event": "latency_sample", "cmd_seq": 31, "rtt_ms": 3.37, "source": "modbus_tcp"}
+{"ts": 1797170684.956117, "mono": 114003.031, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 32, "job_id": 1032, "job_op": 1, "speed": 300}
+{"ts": 1797170684.958698, "mono": 114003.031, "event": "latency_sample", "cmd_seq": 32, "rtt_ms": 4.23, "source": "modbus_tcp"}
+{"ts": 1797170685.367489, "mono": 114003.437, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 33, "job_id": 1033, "job_op": 1, "speed": 300}
+{"ts": 1797170685.370049, "mono": 114003.453, "event": "latency_sample", "cmd_seq": 33, "rtt_ms": 3.906, "source": "modbus_tcp"}
+{"ts": 1797170685.776609, "mono": 114003.859, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 34, "job_id": 1034, "job_op": 1, "speed": 300}
+{"ts": 1797170685.80816, "mono": 114003.89, "event": "latency_sample", "cmd_seq": 34, "rtt_ms": 32.683, "source": "modbus_tcp"}
+{"ts": 1797170686.214739, "mono": 114004.296, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 35, "job_id": 1035, "job_op": 1, "speed": 300}
+{"ts": 1797170686.246863, "mono": 114004.328, "event": "latency_sample", "cmd_seq": 35, "rtt_ms": 33.624, "source": "modbus_tcp"}
+{"ts": 1797170686.675635, "mono": 114004.75, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 36, "job_id": 1036, "job_op": 1, "speed": 300}
+{"ts": 1797170686.698979, "mono": 114004.781, "event": "latency_sample", "cmd_seq": 36, "rtt_ms": 24.348, "source": "modbus_tcp"}
+{"ts": 1797170687.135762, "mono": 114005.218, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 37, "job_id": 1037, "job_op": 1, "speed": 300}
+{"ts": 1797170687.138758, "mono": 114005.218, "event": "latency_sample", "cmd_seq": 37, "rtt_ms": 4.355, "source": "modbus_tcp"}
+{"ts": 1797170687.600297, "mono": 114005.671, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 38, "job_id": 1038, "job_op": 1, "speed": 300}
+{"ts": 1797170687.602829, "mono": 114005.687, "event": "latency_sample", "cmd_seq": 38, "rtt_ms": 3.594, "source": "modbus_tcp"}
+{"ts": 1797170688.040268, "mono": 114006.125, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 39, "job_id": 1039, "job_op": 1, "speed": 300}
+{"ts": 1797170688.042295, "mono": 114006.125, "event": "latency_sample", "cmd_seq": 39, "rtt_ms": 3.982, "source": "modbus_tcp"}
+{"ts": 1797170688.450396, "mono": 114006.531, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 40, "job_id": 1040, "job_op": 1, "speed": 300}
+{"ts": 1797170688.452426, "mono": 114006.531, "event": "latency_sample", "cmd_seq": 40, "rtt_ms": 3.332, "source": "modbus_tcp"}
+{"ts": 1797170688.887115, "mono": 114006.968, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 41, "job_id": 1041, "job_op": 1, "speed": 300}
+{"ts": 1797170688.890622, "mono": 114006.968, "event": "latency_sample", "cmd_seq": 41, "rtt_ms": 3.971, "source": "modbus_tcp"}
+{"ts": 1797170689.324434, "mono": 114007.406, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 42, "job_id": 1042, "job_op": 1, "speed": 300}
+{"ts": 1797170689.326618, "mono": 114007.406, "event": "latency_sample", "cmd_seq": 42, "rtt_ms": 3.39, "source": "modbus_tcp"}
+{"ts": 1797170689.76472, "mono": 114007.843, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 43, "job_id": 1043, "job_op": 1, "speed": 300}
+{"ts": 1797170689.789103, "mono": 114007.859, "event": "latency_sample", "cmd_seq": 43, "rtt_ms": 24.87, "source": "modbus_tcp"}
+{"ts": 1797170690.227305, "mono": 114008.312, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 44, "job_id": 1044, "job_op": 1, "speed": 300}
+{"ts": 1797170690.231112, "mono": 114008.312, "event": "latency_sample", "cmd_seq": 44, "rtt_ms": 4.328, "source": "modbus_tcp"}
+{"ts": 1797170690.665835, "mono": 114008.75, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 45, "job_id": 1045, "job_op": 1, "speed": 300}
+{"ts": 1797170690.668366, "mono": 114008.75, "event": "latency_sample", "cmd_seq": 45, "rtt_ms": 3.208, "source": "modbus_tcp"}
+{"ts": 1797170691.103948, "mono": 114009.187, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 46, "job_id": 1046, "job_op": 1, "speed": 300}
+{"ts": 1797170691.106302, "mono": 114009.187, "event": "latency_sample", "cmd_seq": 46, "rtt_ms": 3.127, "source": "modbus_tcp"}
+{"ts": 1797170691.516428, "mono": 114009.593, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 47, "job_id": 1047, "job_op": 1, "speed": 300}
+{"ts": 1797170691.51896, "mono": 114009.593, "event": "latency_sample", "cmd_seq": 47, "rtt_ms": 4.089, "source": "modbus_tcp"}
+{"ts": 1797170691.953534, "mono": 114010.031, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 48, "job_id": 1048, "job_op": 1, "speed": 300}
+{"ts": 1797170691.956211, "mono": 114010.031, "event": "latency_sample", "cmd_seq": 48, "rtt_ms": 3.264, "source": "modbus_tcp"}
+{"ts": 1797170692.391833, "mono": 114010.468, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 49, "job_id": 1049, "job_op": 1, "speed": 300}
+{"ts": 1797170692.407018, "mono": 114010.484, "event": "latency_sample", "cmd_seq": 49, "rtt_ms": 16.943, "source": "modbus_tcp"}
+{"ts": 1797170692.805341, "mono": 114010.875, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 50, "job_id": 1050, "job_op": 1, "speed": 300}
+{"ts": 1797170692.806699, "mono": 114010.89, "event": "latency_sample", "cmd_seq": 50, "rtt_ms": 2.838, "source": "modbus_tcp"}
+{"ts": 1797170693.263353, "mono": 114011.343, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 51, "job_id": 1051, "job_op": 1, "speed": 300}
+{"ts": 1797170693.299195, "mono": 114011.375, "event": "latency_sample", "cmd_seq": 51, "rtt_ms": 39.401, "source": "modbus_tcp"}
+{"ts": 1797170693.709889, "mono": 114011.781, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 52, "job_id": 1052, "job_op": 1, "speed": 300}
+{"ts": 1797170693.729887, "mono": 114011.812, "event": "latency_sample", "cmd_seq": 52, "rtt_ms": 20.775, "source": "modbus_tcp"}
+{"ts": 1797170694.157062, "mono": 114012.234, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 53, "job_id": 1053, "job_op": 1, "speed": 300}
+{"ts": 1797170694.182067, "mono": 114012.265, "event": "latency_sample", "cmd_seq": 53, "rtt_ms": 26.619, "source": "modbus_tcp"}
+{"ts": 1797170694.571723, "mono": 114012.656, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 54, "job_id": 1054, "job_op": 1, "speed": 300}
+{"ts": 1797170694.573251, "mono": 114012.656, "event": "latency_sample", "cmd_seq": 54, "rtt_ms": 3.835, "source": "modbus_tcp"}
+{"ts": 1797170695.007243, "mono": 114013.078, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 55, "job_id": 1055, "job_op": 1, "speed": 300}
+{"ts": 1797170695.012229, "mono": 114013.093, "event": "latency_sample", "cmd_seq": 55, "rtt_ms": 6.155, "source": "modbus_tcp"}
+{"ts": 1797170695.457034, "mono": 114013.531, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 56, "job_id": 1056, "job_op": 1, "speed": 300}
+{"ts": 1797170695.459052, "mono": 114013.531, "event": "latency_sample", "cmd_seq": 56, "rtt_ms": 4.075, "source": "modbus_tcp"}
+{"ts": 1797170695.897613, "mono": 114013.968, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 57, "job_id": 1057, "job_op": 1, "speed": 300}
+{"ts": 1797170695.899198, "mono": 114013.984, "event": "latency_sample", "cmd_seq": 57, "rtt_ms": 3.891, "source": "modbus_tcp"}
+{"ts": 1797170696.362952, "mono": 114014.437, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 58, "job_id": 1058, "job_op": 1, "speed": 300}
+{"ts": 1797170696.365549, "mono": 114014.437, "event": "latency_sample", "cmd_seq": 58, "rtt_ms": 3.209, "source": "modbus_tcp"}
+{"ts": 1797170696.800552, "mono": 114014.875, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 59, "job_id": 1059, "job_op": 1, "speed": 300}
+{"ts": 1797170696.825999, "mono": 114014.906, "event": "latency_sample", "cmd_seq": 59, "rtt_ms": 26.946, "source": "modbus_tcp"}
+{"ts": 1797170697.263984, "mono": 114015.343, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 60, "job_id": 1060, "job_op": 1, "speed": 300}
+{"ts": 1797170697.266561, "mono": 114015.343, "event": "latency_sample", "cmd_seq": 60, "rtt_ms": 4.496, "source": "modbus_tcp"}
+{"ts": 1797170697.702302, "mono": 114015.781, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 61, "job_id": 1061, "job_op": 1, "speed": 300}
+{"ts": 1797170697.705302, "mono": 114015.781, "event": "latency_sample", "cmd_seq": 61, "rtt_ms": 3.744, "source": "modbus_tcp"}
+{"ts": 1797170698.113688, "mono": 114016.187, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 62, "job_id": 1062, "job_op": 1, "speed": 300}
+{"ts": 1797170698.139125, "mono": 114016.218, "event": "latency_sample", "cmd_seq": 62, "rtt_ms": 27.201, "source": "modbus_tcp"}
+{"ts": 1797170698.550192, "mono": 114016.625, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 63, "job_id": 1063, "job_op": 1, "speed": 300}
+{"ts": 1797170698.563026, "mono": 114016.64, "event": "latency_sample", "cmd_seq": 63, "rtt_ms": 14.971, "source": "modbus_tcp"}
+{"ts": 1797170698.989104, "mono": 114017.062, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 64, "job_id": 1064, "job_op": 1, "speed": 300}
+{"ts": 1797170698.991647, "mono": 114017.062, "event": "latency_sample", "cmd_seq": 64, "rtt_ms": 3.379, "source": "modbus_tcp"}
+{"ts": 1797170699.403883, "mono": 114017.484, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 65, "job_id": 1065, "job_op": 1, "speed": 300}
+{"ts": 1797170699.407754, "mono": 114017.484, "event": "latency_sample", "cmd_seq": 65, "rtt_ms": 4.224, "source": "modbus_tcp"}
+{"ts": 1797170699.816378, "mono": 114017.89, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 66, "job_id": 1066, "job_op": 1, "speed": 300}
+{"ts": 1797170699.816378, "mono": 114017.89, "event": "latency_sample", "cmd_seq": 66, "rtt_ms": 3.245, "source": "modbus_tcp"}
+{"ts": 1797170700.231697, "mono": 114018.312, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 67, "job_id": 1067, "job_op": 1, "speed": 300}
+{"ts": 1797170700.26378, "mono": 114018.343, "event": "latency_sample", "cmd_seq": 67, "rtt_ms": 32.218, "source": "modbus_tcp"}
+{"ts": 1797170700.696724, "mono": 114018.781, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 68, "job_id": 1068, "job_op": 1, "speed": 300}
+{"ts": 1797170700.697833, "mono": 114018.781, "event": "latency_sample", "cmd_seq": 68, "rtt_ms": 4.626, "source": "modbus_tcp"}
+{"ts": 1797170701.10866, "mono": 114019.187, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 69, "job_id": 1069, "job_op": 1, "speed": 300}
+{"ts": 1797170701.139333, "mono": 114019.218, "event": "latency_sample", "cmd_seq": 69, "rtt_ms": 32.208, "source": "modbus_tcp"}
+{"ts": 1797170701.546314, "mono": 114019.625, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 70, "job_id": 1070, "job_op": 1, "speed": 300}
+{"ts": 1797170701.546715, "mono": 114019.625, "event": "latency_sample", "cmd_seq": 70, "rtt_ms": 4.285, "source": "modbus_tcp"}
+{"ts": 1797170701.963525, "mono": 114020.046, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 71, "job_id": 1071, "job_op": 1, "speed": 300}
+{"ts": 1797170701.966131, "mono": 114020.046, "event": "latency_sample", "cmd_seq": 71, "rtt_ms": 3.98, "source": "modbus_tcp"}
+{"ts": 1797170702.401345, "mono": 114020.484, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 72, "job_id": 1072, "job_op": 1, "speed": 300}
+{"ts": 1797170702.403252, "mono": 114020.484, "event": "latency_sample", "cmd_seq": 72, "rtt_ms": 3.489, "source": "modbus_tcp"}
+{"ts": 1797170702.86379, "mono": 114020.937, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 73, "job_id": 1073, "job_op": 1, "speed": 300}
+{"ts": 1797170702.867092, "mono": 114020.937, "event": "latency_sample", "cmd_seq": 73, "rtt_ms": 3.879, "source": "modbus_tcp"}
+{"ts": 1797170703.277163, "mono": 114021.359, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 74, "job_id": 1074, "job_op": 1, "speed": 300}
+{"ts": 1797170703.280622, "mono": 114021.359, "event": "latency_sample", "cmd_seq": 74, "rtt_ms": 4.352, "source": "modbus_tcp"}
+{"ts": 1797170703.689803, "mono": 114021.765, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 75, "job_id": 1075, "job_op": 1, "speed": 300}
+{"ts": 1797170703.691815, "mono": 114021.765, "event": "latency_sample", "cmd_seq": 75, "rtt_ms": 4.962, "source": "modbus_tcp"}
+{"ts": 1797170704.101945, "mono": 114022.171, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 76, "job_id": 1076, "job_op": 1, "speed": 300}
+{"ts": 1797170704.105559, "mono": 114022.187, "event": "latency_sample", "cmd_seq": 76, "rtt_ms": 4.158, "source": "modbus_tcp"}
+{"ts": 1797170704.517964, "mono": 114022.593, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 77, "job_id": 1077, "job_op": 1, "speed": 300}
+{"ts": 1797170704.53938, "mono": 114022.609, "event": "latency_sample", "cmd_seq": 77, "rtt_ms": 22.791, "source": "modbus_tcp"}
+{"ts": 1797170704.954922, "mono": 114023.031, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 78, "job_id": 1078, "job_op": 1, "speed": 300}
+{"ts": 1797170704.961201, "mono": 114023.031, "event": "latency_sample", "cmd_seq": 78, "rtt_ms": 5.588, "source": "modbus_tcp"}
+{"ts": 1797170705.370066, "mono": 114023.453, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 79, "job_id": 1079, "job_op": 1, "speed": 300}
+{"ts": 1797170705.373148, "mono": 114023.453, "event": "latency_sample", "cmd_seq": 79, "rtt_ms": 4.152, "source": "modbus_tcp"}
+{"ts": 1797170705.807903, "mono": 114023.89, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 80, "job_id": 1080, "job_op": 1, "speed": 300}
+{"ts": 1797170705.812997, "mono": 114023.89, "event": "latency_sample", "cmd_seq": 80, "rtt_ms": 4.926, "source": "modbus_tcp"}
+{"ts": 1797170706.24759, "mono": 114024.328, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 81, "job_id": 1081, "job_op": 1, "speed": 300}
+{"ts": 1797170706.250615, "mono": 114024.328, "event": "latency_sample", "cmd_seq": 81, "rtt_ms": 4.922, "source": "modbus_tcp"}
+{"ts": 1797170706.633777, "mono": 114024.718, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 82, "job_id": 1082, "job_op": 1, "speed": 300}
+{"ts": 1797170706.635784, "mono": 114024.718, "event": "latency_sample", "cmd_seq": 82, "rtt_ms": 3.917, "source": "modbus_tcp"}
+{"ts": 1797170707.048587, "mono": 114025.125, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 83, "job_id": 1083, "job_op": 1, "speed": 300}
+{"ts": 1797170707.052135, "mono": 114025.125, "event": "latency_sample", "cmd_seq": 83, "rtt_ms": 3.743, "source": "modbus_tcp"}
+{"ts": 1797170707.46281, "mono": 114025.546, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 84, "job_id": 1084, "job_op": 1, "speed": 300}
+{"ts": 1797170707.466327, "mono": 114025.546, "event": "latency_sample", "cmd_seq": 84, "rtt_ms": 5.0, "source": "modbus_tcp"}
+{"ts": 1797170707.908222, "mono": 114025.984, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 85, "job_id": 1085, "job_op": 1, "speed": 300}
+{"ts": 1797170707.912501, "mono": 114025.984, "event": "latency_sample", "cmd_seq": 85, "rtt_ms": 6.006, "source": "modbus_tcp"}
+{"ts": 1797170708.318772, "mono": 114026.39, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 86, "job_id": 1086, "job_op": 1, "speed": 300}
+{"ts": 1797170708.322433, "mono": 114026.406, "event": "latency_sample", "cmd_seq": 86, "rtt_ms": 4.664, "source": "modbus_tcp"}
+{"ts": 1797170708.807897, "mono": 114026.89, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 87, "job_id": 1087, "job_op": 1, "speed": 300}
+{"ts": 1797170708.809903, "mono": 114026.89, "event": "latency_sample", "cmd_seq": 87, "rtt_ms": 3.499, "source": "modbus_tcp"}
+{"ts": 1797170709.219334, "mono": 114027.296, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 88, "job_id": 1088, "job_op": 1, "speed": 300}
+{"ts": 1797170709.250459, "mono": 114027.328, "event": "latency_sample", "cmd_seq": 88, "rtt_ms": 31.724, "source": "modbus_tcp"}
+{"ts": 1797170709.655807, "mono": 114027.734, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 89, "job_id": 1089, "job_op": 1, "speed": 300}
+{"ts": 1797170709.658981, "mono": 114027.734, "event": "latency_sample", "cmd_seq": 89, "rtt_ms": 3.857, "source": "modbus_tcp"}
+{"ts": 1797170710.067498, "mono": 114028.14, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 90, "job_id": 1090, "job_op": 1, "speed": 300}
+{"ts": 1797170710.092696, "mono": 114028.171, "event": "latency_sample", "cmd_seq": 90, "rtt_ms": 26.283, "source": "modbus_tcp"}
+{"ts": 1797170710.503555, "mono": 114028.578, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 91, "job_id": 1091, "job_op": 1, "speed": 300}
+{"ts": 1797170710.506574, "mono": 114028.578, "event": "latency_sample", "cmd_seq": 91, "rtt_ms": 3.513, "source": "modbus_tcp"}
+{"ts": 1797170710.918347, "mono": 114029.0, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 92, "job_id": 1092, "job_op": 1, "speed": 300}
+{"ts": 1797170710.9217, "mono": 114029.0, "event": "latency_sample", "cmd_seq": 92, "rtt_ms": 3.597, "source": "modbus_tcp"}
+{"ts": 1797170711.355345, "mono": 114029.437, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 93, "job_id": 1093, "job_op": 1, "speed": 300}
+{"ts": 1797170711.357891, "mono": 114029.437, "event": "latency_sample", "cmd_seq": 93, "rtt_ms": 3.59, "source": "modbus_tcp"}
+{"ts": 1797170711.775499, "mono": 114029.859, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 94, "job_id": 1094, "job_op": 1, "speed": 300}
+{"ts": 1797170711.778221, "mono": 114029.859, "event": "latency_sample", "cmd_seq": 94, "rtt_ms": 4.484, "source": "modbus_tcp"}
+{"ts": 1797170712.186308, "mono": 114030.265, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 95, "job_id": 1095, "job_op": 1, "speed": 300}
+{"ts": 1797170712.186308, "mono": 114030.265, "event": "latency_sample", "cmd_seq": 95, "rtt_ms": 3.335, "source": "modbus_tcp"}
+{"ts": 1797170712.603011, "mono": 114030.687, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 96, "job_id": 1096, "job_op": 1, "speed": 300}
+{"ts": 1797170712.607557, "mono": 114030.687, "event": "latency_sample", "cmd_seq": 96, "rtt_ms": 7.113, "source": "modbus_tcp"}
+{"ts": 1797170713.022575, "mono": 114031.093, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 97, "job_id": 1097, "job_op": 1, "speed": 300}
+{"ts": 1797170713.042594, "mono": 114031.125, "event": "latency_sample", "cmd_seq": 97, "rtt_ms": 22.037, "source": "modbus_tcp"}
+{"ts": 1797170713.463208, "mono": 114031.546, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 98, "job_id": 1098, "job_op": 1, "speed": 300}
+{"ts": 1797170713.467071, "mono": 114031.546, "event": "latency_sample", "cmd_seq": 98, "rtt_ms": 4.292, "source": "modbus_tcp"}
+{"ts": 1797170713.87693, "mono": 114031.953, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 99, "job_id": 1099, "job_op": 1, "speed": 300}
+{"ts": 1797170713.879031, "mono": 114031.953, "event": "latency_sample", "cmd_seq": 99, "rtt_ms": 3.887, "source": "modbus_tcp"}
+{"ts": 1797170714.314649, "mono": 114032.39, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 100, "job_id": 1100, "job_op": 1, "speed": 300}
+{"ts": 1797170714.319197, "mono": 114032.39, "event": "latency_sample", "cmd_seq": 100, "rtt_ms": 5.629, "source": "modbus_tcp"}
+{"ts": 1797170714.751179, "mono": 114032.828, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 101, "job_id": 1101, "job_op": 1, "speed": 300}
+{"ts": 1797170714.775081, "mono": 114032.859, "event": "latency_sample", "cmd_seq": 101, "rtt_ms": 25.29, "source": "modbus_tcp"}
+{"ts": 1797170715.212343, "mono": 114033.296, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 102, "job_id": 1102, "job_op": 1, "speed": 300}
+{"ts": 1797170715.214969, "mono": 114033.296, "event": "latency_sample", "cmd_seq": 102, "rtt_ms": 4.038, "source": "modbus_tcp"}
+{"ts": 1797170715.675008, "mono": 114033.75, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 103, "job_id": 1103, "job_op": 1, "speed": 300}
+{"ts": 1797170715.678058, "mono": 114033.75, "event": "latency_sample", "cmd_seq": 103, "rtt_ms": 3.549, "source": "modbus_tcp"}
+{"ts": 1797170716.117769, "mono": 114034.187, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 104, "job_id": 1104, "job_op": 1, "speed": 300}
+{"ts": 1797170716.120891, "mono": 114034.203, "event": "latency_sample", "cmd_seq": 104, "rtt_ms": 4.506, "source": "modbus_tcp"}
+{"ts": 1797170716.529292, "mono": 114034.609, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 105, "job_id": 1105, "job_op": 1, "speed": 300}
+{"ts": 1797170716.560389, "mono": 114034.64, "event": "latency_sample", "cmd_seq": 105, "rtt_ms": 31.825, "source": "modbus_tcp"}
+{"ts": 1797170717.489377, "mono": 114035.562, "event": "stale_state_changed", "stale_flags": 1, "fault_code": 5}
+{"ts": 1797170813.380339, "mono": 114131.453, "event": "stale_state_changed", "stale_flags": 3, "fault_code": 5}
+{"ts": 1797171098.759685, "mono": 114416.843, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797171098.953846, "mono": 114417.031, "event": "mode_started", "mode": "setup1", "reset_state": true}
+{"ts": 1797171315.246271, "mono": 114633.328, "event": "stale_state_changed", "stale_flags": 2, "fault_code": 5}
+{"ts": 1797180897.645128, "mono": 124215.718, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797180897.851444, "mono": 124215.921, "event": "mode_started", "mode": "setup1", "reset_state": true}
+{"ts": 1797180955.126375, "mono": 124273.203, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 1, "job_id": 101, "job_op": 1, "speed": 300}
+{"ts": 1797180955.131922, "mono": 124273.203, "event": "latency_sample", "cmd_seq": 1, "rtt_ms": 9.32, "source": "modbus_tcp"}
+{"ts": 1797180975.894899, "mono": 124293.968, "event": "user_dropped_link", "mode": "setup1"}
+{"ts": 1797180976.393097, "mono": 124294.468, "event": "stale_state_changed", "stale_flags": 2, "fault_code": 5}
+{"ts": 1797180976.673217, "mono": 124294.75, "event": "modbus_io_error", "bus": "modbus_tcp", "error": "Modbus Error: [Input/Output] No response received after 1 retries, continue with next request"}
+{"ts": 1797180976.675113, "mono": 124294.75, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180977.242006, "mono": 124295.312, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180977.805761, "mono": 124295.89, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180978.381834, "mono": 124296.453, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180978.956048, "mono": 124297.031, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180979.497812, "mono": 124297.578, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180980.045656, "mono": 124298.125, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180980.595361, "mono": 124298.671, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180981.141228, "mono": 124299.218, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180981.720057, "mono": 124299.796, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180982.30833, "mono": 124300.39, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180982.864249, "mono": 124300.937, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180983.414501, "mono": 124301.484, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180983.985731, "mono": 124302.062, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180984.543463, "mono": 124302.625, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180985.089277, "mono": 124303.171, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180985.635397, "mono": 124303.718, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180986.180684, "mono": 124304.265, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797180986.340967, "mono": 124304.421, "event": "gateway_boot", "restored_last_seq": 1, "restart_hold_active": true}
+{"ts": 1797180986.542925, "mono": 124304.625, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797180986.765992, "mono": 124304.843, "event": "mode_started", "mode": "setup1", "reset_state": false}
+{"ts": 1797192229.763138, "mono": 5791.843, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797192229.969664, "mono": 5792.046, "event": "mode_started", "mode": "setup1", "reset_state": true}
+{"ts": 1797192257.871093, "mono": 5819.953, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 1, "job_id": 101, "job_op": 1, "speed": 300}
+{"ts": 1797192257.875122, "mono": 5819.953, "event": "latency_sample", "cmd_seq": 1, "rtt_ms": 4.887, "source": "modbus_tcp"}
+{"ts": 1797192270.436911, "mono": 5832.515, "event": "user_dropped_link", "mode": "setup1"}
+{"ts": 1797192270.933391, "mono": 5833.015, "event": "stale_state_changed", "stale_flags": 2, "fault_code": 5}
+{"ts": 1797192271.289824, "mono": 5833.375, "event": "modbus_io_error", "bus": "modbus_tcp", "error": "Modbus Error: [Input/Output] No response received after 1 retries, continue with next request"}
+{"ts": 1797192271.290853, "mono": 5833.375, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192271.853323, "mono": 5833.937, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192272.502821, "mono": 5834.578, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192273.072427, "mono": 5835.156, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192273.661284, "mono": 5835.734, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192274.258219, "mono": 5836.343, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192274.82286, "mono": 5836.906, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192275.390372, "mono": 5837.468, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192275.958695, "mono": 5838.031, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192276.498941, "mono": 5838.578, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192277.057122, "mono": 5839.14, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192277.60481, "mono": 5839.687, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192278.160661, "mono": 5840.234, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192278.724194, "mono": 5840.796, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192279.272741, "mono": 5841.343, "event": "link_loss", "source": "modbus_tcp", "fault_code": 3, "stale_flags": 2}
+{"ts": 1797192279.405765, "mono": 5841.484, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797192279.409872, "mono": 5841.484, "event": "stale_state_changed", "stale_flags": 0, "fault_code": 0}
+{"ts": 1797192279.618721, "mono": 5841.703, "event": "user_recovered_link", "mode": "setup1"}
+{"ts": 1797192292.539458, "mono": 5854.625, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 2, "job_id": 102, "job_op": 1, "speed": 300}
+{"ts": 1797192292.542492, "mono": 5854.625, "event": "latency_sample", "cmd_seq": 2, "rtt_ms": 4.102, "source": "modbus_tcp"}
+{"ts": 1797192710.797312, "mono": 6272.875, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797192711.004006, "mono": 6273.078, "event": "mode_started", "mode": "setup1", "reset_state": true}
+{"ts": 1797192775.649186, "mono": 6337.734, "event": "enip_link_up"}
+{"ts": 1797192775.895582, "mono": 6337.968, "event": "mode_started", "mode": "setup2", "reset_state": true}
+{"ts": 1797192781.126175, "mono": 6343.203, "event": "modbus_link_up", "bus": "modbus_rtu"}
+{"ts": 1797192781.277916, "mono": 6343.359, "event": "mode_started", "mode": "setup3", "reset_state": true}
+{"ts": 1797192790.61859, "mono": 6352.703, "event": "user_dropped_link", "mode": "setup3"}
+{"ts": 1797192790.832193, "mono": 6352.906, "event": "stale_state_changed", "stale_flags": 4, "fault_code": 5}
+{"ts": 1797192792.643293, "mono": 6354.718, "event": "link_loss", "source": "modbus_rtu", "fault_code": 4, "stale_flags": 4}
+{"ts": 1797192792.695268, "mono": 6354.765, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 2, "job_id": 101, "job_op": 2, "speed": 300}
+{"ts": 1797192796.73068, "mono": 6358.812, "event": "link_loss", "source": "modbus_rtu", "fault_code": 4, "stale_flags": 4}
+{"ts": 1797192800.830744, "mono": 6362.906, "event": "link_loss", "source": "modbus_rtu", "fault_code": 4, "stale_flags": 4}
+{"ts": 1797192800.830744, "mono": 6362.906, "event": "user_recovered_link", "mode": "setup3"}
+{"ts": 1797192802.87511, "mono": 6364.953, "event": "gateway_boot", "restored_last_seq": 2, "restart_hold_active": true}
+{"ts": 1797192803.081694, "mono": 6365.156, "event": "modbus_link_up", "bus": "modbus_rtu"}
+{"ts": 1797192803.257515, "mono": 6365.328, "event": "mode_started", "mode": "setup3", "reset_state": false}
+{"ts": 1797192824.010585, "mono": 6386.093, "event": "stale_state_changed", "stale_flags": 12, "fault_code": 5}
+{"ts": 1797194853.845891, "mono": 8415.921, "event": "modbus_link_up", "bus": "modbus_tcp"}
+{"ts": 1797194854.031459, "mono": 8416.109, "event": "mode_started", "mode": "setup1", "reset_state": true}
+{"ts": 1797194890.321898, "mono": 8452.406, "event": "cmd_forwarded", "source": "enip", "cmd_seq": 1, "job_id": 101, "job_op": 1, "speed": 300}
+{"ts": 1797194890.324539, "mono": 8452.406, "event": "latency_sample", "cmd_seq": 1, "rtt_ms": 4.031, "source": "modbus_tcp"}

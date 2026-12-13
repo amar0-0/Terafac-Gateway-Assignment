@@ -1,0 +1,602 @@
+{
+  "schema_version": "1.1.0",
+  "project": {
+    "name": "Terafac Robotics Communication Gateway",
+    "code": "TRFC-GW-PI4-01",
+    "target_hardware": "Raspberry Pi 4 Model B + Waveshare RS485 CAN HAT (B) (Isolated)",
+    "waveshare_docs": {
+      "wiki_url": "https://www.waveshare.com/wiki/RS485_CAN_HAT_(B)",
+      "schematic_pdf": "https://files.waveshare.com/upload/c/cb/RS485-CAN-HAT-B-schematic.pdf",
+      "datasheets": {
+        "MCP2515": "https://files.waveshare.com/upload/8/83/MCP2515.pdf",
+        "SN65HVD230": "https://files.waveshare.com/upload/8/82/SN65HVD230.pdf",
+        "SP3485": "https://files.waveshare.com/upload/3/36/SP3481_SP3485.pdf"
+      }
+    },
+    "protocols": {
+      "active": ["EtherNet/IP", "Modbus TCP", "Modbus RTU"],
+      "future_roadmap": ["PROFINET", "EtherCAT", "CANopen"]
+    },
+    "validation_status": {
+      "protocol_bridge": "simulated_on_host",
+      "target_runtime_package": "packaged_for_pi4_untested_on_target",
+      "hardware_in_loop": "pending_hardware_unavailable"
+    }
+  },
+  "enclosure": {
+    "ref": "ENC1",
+    "name": "CamdenBoss Raspberry Pi 4 DIN-Rail Enclosure (Clear Lid)",
+    "mpn": "CBRPI-DR-4-CLR",
+    "alt_mpn": "2202874 (Phoenix Contact RPI-BC 107,6 DEV-KIT KMGY)",
+    "verified_against_vendor": true,
+    "bom_line": "BOM-ENC-01",
+    "category": "DIN-Rail Enclosure",
+    "purpose": "Industrial 35mm DIN-rail enclosure with transparent lid, HAT internal clearance, and side/front cutouts for Ethernet, USB-C, RS-485, CAN, and 24V terminals (HAT terminal cutouts are modified concept cutouts).",
+    "dimensions_mm": { "length": 115, "width": 90, "height": 48, "wall": 2.5 },
+    "material": "ABS Base + Polycarbonate Clear Lid",
+    "mounting": "35mm DIN Rail Clip (EN 50022)"
+  },
+  "boards": [
+    {
+      "ref": "BRD1",
+      "name": "Raspberry Pi 4 Model B (4GB)",
+      "mpn": "RPI4-MODBP-4GB",
+      "verified_against_vendor": true,
+      "bom_line": "BOM-BRD-01",
+      "category": "Single-Board Computer",
+      "dimensions_mm": { "length": 85.0, "width": 56.0, "thickness": 1.6 },
+      "position_mm": { "x": 0, "y": 6.0, "z": 0 },
+      "purpose": "Main host processor board (BCM2711 quad Cortex-A72) running Linux gateway bridge, EtherNet/IP, Modbus TCP, and WebSocket server.",
+      "pinout": {
+        "J1": "40-Pin GPIO Header (SPI0, SPI1, 5V, 3V3, GND, UART0)",
+        "J2": "RJ45 1000BASE-T Ethernet + Dual USB 3.0 / USB 2.0",
+        "J6": "USB-C 5V Power + Dual micro-HDMI + 3.5mm AV + microSD"
+      }
+    },
+    {
+      "ref": "BRD2",
+      "name": "Waveshare RS485 CAN HAT (B) (Isolated 2-Ch RS485 + 1-Ch CAN)",
+      "mpn": "RS485-CAN-HAT-B",
+      "verified_against_vendor": true,
+      "bom_line": "BOM-BRD-02",
+      "category": "Isolated Fieldbus HAT",
+      "dimensions_mm": { "length": 65.0, "width": 56.5, "thickness": 1.6 },
+      "position_mm": { "x": -10.0, "y": 21.0, "z": 0 },
+      "purpose": "Galvanically isolated 2-ch RS-485 (SPI1 -> SC16IS752 -> SP3485) + 1-ch CAN (SPI0 -> MCP2515 -> SN65HVD230) with 8-28V DC wide-input buck supply.",
+      "pinout": {
+        "SPI0 (CAN)": "BCM 11 SCLK, BCM 10 MOSI, BCM 9 MISO, BCM 8 CE0, BCM 25 INT",
+        "SPI1 (RS485)": "BCM 21 SCLK, BCM 20 MOSI, BCM 19 MISO, BCM 18 CE0, BCM 24 IRQ",
+        "Terminals": "J3 (RS485_0/1), J4 (CANH/CANL), J5 (8-28V DC IN)"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "ref": "U1",
+      "board": "BRD1",
+      "name": "Broadcom BCM2711 SoC",
+      "mpn": "BCM2711",
+      "verified_against_vendor": true,
+      "bom_line": "BOM-BRD-01 (On BRD1)",
+      "category": "MCU/MPU",
+      "purpose": "Quad-core ARM Cortex-A72 @ 1.5 GHz host processor executing the gateway bridge, EtherNet/IP, and Modbus stacks.",
+      "position_mm": { "x": -14, "y": 8.0, "z": -4 },
+      "size_mm": { "x": 15, "y": 2.4, "z": 15 },
+      "pinout": {
+        "SPI0_SCLK_0": "BCM 11 (Pin 23) -> MCP2515 SCK",
+        "SPI0_MOSI_0": "BCM 10 (Pin 19) -> MCP2515 SI",
+        "SPI0_MISO_0": "BCM 9 (Pin 21) -> MCP2515 SO",
+        "SPI0_CE_0": "BCM 8 / CE0 (Pin 24) -> MCP2515 CS",
+        "CAN_INT_0": "BCM 25 (Pin 22) <- MCP2515 INT",
+        "SPI1_SCLK_1": "BCM 21 (Pin 40) -> SC16IS752 SCLK",
+        "SPI1_MOSI_1": "BCM 20 (Pin 38) -> SC16IS752 SI",
+        "SPI1_MISO_1": "BCM 19 (Pin 35) -> SC16IS752 SO",
+        "SPI1_CE_1": "BCM 18 / CE0 (Pin 12) -> SC16IS752 CS",
+        "RS485_INT_1": "BCM 24 (Pin 18) <- SC16IS752 IRQ",
+        "DBG_UART_TXD": "BCM 14 (Pin 8)",
+        "DBG_UART_RXD": "BCM 15 (Pin 10)"
+      }
+    },
+    {
+      "ref": "U2",
+      "board": "BRD1",
+      "name": "Gigabit Ethernet PHY",
+      "mpn": "BCM54213PE",
+      "verified_against_vendor": true,
+      "bom_line": "BOM-BRD-01 (On BRD1)",
+      "category": "Ethernet PHY",
+      "purpose": "10/100/1000BASE-T Ethernet PHY driving RJ45 port J2 for EtherNet/IP and Modbus TCP.",
+      "position_mm": { "x": 16, "y": 7.8, "z": 13 },
+      "size_mm": { "x": 8, "y": 1.6, "z": 8 },
+      "pinout": {
+        "MAC_IF": "RGMII to BCM2711",
+        "MDI_A..D": "4-pair differential to J2 magnetics",
+        "LED_LINK": "RJ45 Green LED",
+        "LED_ACT": "RJ45 Amber LED"
+      }
+    },
+    {
+      "ref": "U3",
+      "board": "BRD2",
+      "name": "Dual SPI-to-UART Expansion Bridge",
+      "mpn": "SC16IS752IPW",
+      "verified_against_vendor": true,
+      "bom_line": "BOM-IC-03 (Prod) / BOM-BRD-02 (Proto HAT)",
+      "category": "UART Bridge",
+      "purpose": "Converts SPI1 (BCM 21/20/19/18, IRQ BCM 24) into two hardware UART channels (/dev/ttySC0, /dev/ttySC1) for isolated RS-485.",
+      "position_mm": { "x": -14, "y": 22.8, "z": -10 },
+      "size_mm": { "x": 9.7, "y": 1.4, "z": 5.0 },
+      "pinout": {
+        "SCLK_1": "BCM 21 (Pin 40)",
+        "MOSI_1": "BCM 20 (Pin 38)",
+        "MISO_1": "BCM 19 (Pin 35)",
+        "CE_1": "BCM 18 (Pin 12)",
+        "INT_1": "BCM 24 (Pin 18)",
+        "TXA/RXA": "To U8 ADuM1201ARZ isolator -> U4 SP3485 DI/RO (UART_RS485_ISO)",
+        "RTSA": "To U10 ADuM1201ARZ isolator -> U4 SP3485 DE/RE (RS485_RTSA -> RS485_DE_RE_ISO)"
+      }
+    },
+    {
+      "ref": "U4",
+      "board": "BRD2",
+      "name": "RS-485 Half-Duplex Transceiver",
+      "mpn": "SP3485EN-L/TR",
+      "verified_against_vendor": true,
+      "bom_line": "BOM-IC-04 (Prod) / BOM-BRD-02 (Proto HAT)",
+      "category": "RS-485 Transceiver",
+      "purpose": "3.3V differential RS-485 transceiver (up to 921600 bps) driving Modbus RTU bus on J3 (A/B).",
+      "position_mm": { "x": 4, "y": 22.8, "z": -15 },
+      "size_mm": { "x": 5.2, "y": 1.6, "z": 4.2 },
+      "pinout": {
+        "1_RO": "Isolated RXA to SC16IS752",
+        "2_RE_n": "From U10 isolator (RS485_DE_RE_ISO) / HAT auto-dir unverified",
+        "3_DE": "From U10 isolator (RS485_DE_RE_ISO) / HAT auto-dir unverified",
+        "4_DI": "Isolated TXA from SC16IS752",
+        "5_GND": "ISO_GND",
+        "6_A": "RS485_0_A (Non-inverting) -> J3.1",
+        "7_B": "RS485_0_B (Inverting) -> J3.2",
+        "8_VCC": "ISO_3V3"
+      }
+    },
+    {
+      "ref": "U5",
+      "board": "BRD2",
+      "name": "CAN Controller (Future CANopen)",
+      "mpn": "MCP2515-I/SO",
+      "verified_against_vendor": true,
+      "bom_line": "BOM-IC-05 (Prod) / BOM-BRD-02 (Proto HAT)",
+      "category": "CAN Controller",
+      "purpose": "SPI CAN 2.0B controller on SPI0 (BCM 11/10/9/8, INT BCM 25) reserved for future CANopen extension (can0).",
+      "position_mm": { "x": -14, "y": 22.8, "z": 10 },
+      "size_mm": { "x": 11.5, "y": 2.2, "z": 7.5 },
+      "pinout": {
+        "SCLK_0": "BCM 11 (Pin 23)",
+        "MOSI_0": "BCM 10 (Pin 19)",
+        "MISO_0": "BCM 9 (Pin 21)",
+        "CE_0": "BCM 8 (Pin 24)",
+        "INT_0": "BCM 25 (Pin 22)",
+        "TXCAN/RXCAN": "To U9 ADuM1201ARZ Digital Isolator -> U6 SN65HVD230"
+      }
+    },
+    {
+      "ref": "U6",
+      "board": "BRD2",
+      "name": "CAN Transceiver",
+      "mpn": "SN65HVD230DR",
+      "verified_against_vendor": true,
+      "bom_line": "BOM-IC-06 (Prod) / BOM-BRD-02 (Proto HAT)",
+      "category": "CAN Transceiver",
+      "purpose": "3.3V CAN bus physical transceiver (Waveshare spec: SIT65HVD230DR / SN65HVD23D) connected to J4 (CANH/CANL).",
+      "position_mm": { "x": 4, "y": 22.8, "z": 13 },
+      "size_mm": { "x": 5.2, "y": 1.6, "z": 4.2 },
+      "pinout": {
+        "1_D": "CAN_TX_ISO (from U9 isolator)",
+        "2_GND": "ISO_GND",
+        "3_VCC": "ISO_3V3",
+        "4_R": "CAN_RX_ISO (to U9 isolator)",
+        "6_CANL": "J4.2 (CANL)",
+        "7_CANH": "J4.1 (CANH)"
+      }
+    },
+    {
+      "ref": "U7",
+      "board": "BRD2",
+      "name": "8-28V to 5V Buck Regulator (Reference Equivalent)",
+      "mpn": "TPS54302DDCR",
+      "verified_against_vendor": false,
+      "bom_line": "BOM-IC-07 (Prod Ref Eq.) / BOM-BRD-02 (Proto HAT)",
+      "verification_note": "Waveshare HAT (B) wiki confirms 8-28V DC wide-voltage buck powering HAT + Pi; exact buck MPN is unverified.",
+      "category": "Power Supply",
+      "purpose": "Steps industrial 8-28V DC input (J5) down to regulated 5.0V for Raspberry Pi 4 and HAT.",
+      "position_mm": { "x": -27, "y": 23.0, "z": 1 },
+      "size_mm": { "x": 5.0, "y": 2.0, "z": 5.0 },
+      "pinout": {
+        "1_GND": "PGND",
+        "2_SW": "Switch node to buck inductor",
+        "3_VIN": "VIN_8_28V protected rail (after fuse/TVS)",
+        "4_FB": "Feedback divider (5.0V)",
+        "5_EN": "Enable",
+        "6_BOOT": "Bootstrap 100nF"
+      }
+    },
+    {
+      "ref": "U8",
+      "board": "BRD2",
+      "name": "Digital & Power Isolation Barrier (Reference Equivalent)",
+      "mpn": "ADUM1201ARZ",
+      "verified_against_vendor": false,
+      "bom_line": "BOM-IC-08 (Prod Ref Eq., Qty=3 total with U8/U9/U10; xlsx not regenerated) / BOM-BRD-02 (Proto HAT)",
+      "verification_note": "Waveshare HAT (B) wiki confirms integrated power + digital isolation; exact isolator IC MPN is unverified.",
+      "category": "Galvanic Isolation",
+      "purpose": "RS-485 TX/RX galvanic isolation barrier between U3 SC16IS752 (GND) and U4 SP3485 (ISO_GND).",
+      "position_mm": { "x": -4, "y": 22.8, "z": -6 },
+      "size_mm": { "x": 5.4, "y": 1.6, "z": 4.4 },
+      "pinout": {
+        "VDD1/GND1": "Pi +3V3 / GND",
+        "VIB/VOA": "UART_TXA -> / <- UART_RXA (logic side)",
+        "VDD2/GND2": "ISO_3V3 / ISO_GND",
+        "VOB/VIA": "RS485_DI -> / <- RS485_RO (isolated side)"
+      }
+    },
+    {
+      "ref": "U9",
+      "board": "BRD2",
+      "name": "CAN Digital Isolation Barrier (Proposed Sheet 2 Equivalent)",
+      "mpn": "ADUM1201ARZ",
+      "verified_against_vendor": false,
+      "bom_line": "BOM-IC-08 (Prod Ref Eq., Qty=3 total with U8/U9/U10; xlsx not regenerated) / BOM-BRD-02 (Proto HAT)",
+      "verification_note": "Added on KiCad Sheet 2 so TXCAN/RXCAN do not cross GND to ISO_GND unisolated; exact HAT isolator MPN is unverified. Manual BOM spreadsheet intentionally not regenerated.",
+      "category": "Galvanic Isolation",
+      "purpose": "CAN TXCAN/RXCAN galvanic isolation barrier between U5 MCP2515 (GND) and U6 SN65HVD230 (ISO_GND).",
+      "position_mm": { "x": -4, "y": 22.8, "z": 6 },
+      "size_mm": { "x": 5.4, "y": 1.6, "z": 4.4 },
+      "pinout": {
+        "VDD1/GND1": "Pi +3V3 / GND",
+        "VIB/VOA": "TXCAN -> / <- RXCAN (logic side)",
+        "VDD2/GND2": "ISO_3V3 / ISO_GND",
+        "VOB/VIA": "CAN_TX_ISO -> / <- CAN_RX_ISO (isolated side)"
+      }
+    },
+    {
+      "ref": "U10",
+      "board": "BRD2",
+      "name": "RS-485 DE/RE Direction Isolator (Proposed Sheet 2 Equivalent)",
+      "mpn": "ADUM1201ARZ",
+      "verified_against_vendor": false,
+      "bom_line": "BOM-IC-08 (Prod Ref Eq., Qty=3 total with U8/U9/U10; xlsx not regenerated) / BOM-BRD-02 (Proto HAT)",
+      "verification_note": "Added on KiCad Sheet 2 to isolate SC16IS752 RTSA direction control to U4 DE/~RE across GND/ISO_GND (VIA tied to ISO_GND via 10k, VOA NC). Manual BOM spreadsheet intentionally not regenerated.",
+      "category": "Galvanic Isolation",
+      "purpose": "RS-485 direction control (RS485_RTSA -> RS485_DE_RE_ISO) isolation barrier between U3 (GND) and U4 DE/~RE (ISO_GND).",
+      "position_mm": { "x": -4, "y": 22.8, "z": -12 },
+      "size_mm": { "x": 5.4, "y": 1.6, "z": 4.4 },
+      "pinout": {
+        "VDD1/GND1": "Pi +3V3 / GND",
+        "VIB/VOA": "RS485_RTSA -> / VOA NC (logic side)",
+        "VDD2/GND2": "ISO_3V3 / ISO_GND",
+        "VOB/VIA": "RS485_DE_RE_ISO -> / VIA 10k to ISO_GND"
+      }
+    },
+    {
+      "ref": "D1",
+      "board": "BRD2",
+      "name": "RS-485 TVS Surge Diode (Reference Equivalent)",
+      "mpn": "SM712-02HTG",
+      "verified_against_vendor": false,
+      "bom_line": "BOM-PRT-01 (Prod Ref Eq.) / BOM-BRD-02 (Proto HAT)",
+      "verification_note": "Waveshare HAT (B) wiki confirms onboard TVS + anti-electrostatic protection; exact diode MPN is unverified.",
+      "category": "Protection",
+      "purpose": "ESD and surge clamping on RS-485 A/B lines (J3).",
+      "position_mm": { "x": 11, "y": 22.7, "z": -16 },
+      "size_mm": { "x": 3.4, "y": 1.3, "z": 2.8 },
+      "pinout": { "1_A": "RS485_A", "2_B": "RS485_B", "3_GND": "ISO_GND" }
+    },
+    {
+      "ref": "D2",
+      "board": "BRD2",
+      "name": "DC Input TVS Surge Diode (Reference Equivalent)",
+      "mpn": "SMBJ28A",
+      "verified_against_vendor": false,
+      "bom_line": "BOM-PRT-02 (Prod Ref Eq.) / BOM-BRD-02 (Proto HAT)",
+      "verification_note": "Waveshare HAT (B) wiki confirms onboard TVS + over-voltage protection; exact diode MPN is unverified.",
+      "category": "Protection",
+      "purpose": "Transient voltage surge clamping at 8-28V DC power input J5.",
+      "position_mm": { "x": -33, "y": 22.9, "z": 8 },
+      "size_mm": { "x": 4.8, "y": 2.2, "z": 3.8 },
+      "pinout": { "A": "GND", "K": "VIN_24V_PROT" }
+    }
+  ],
+  "connectors": [
+    {
+      "ref": "J1",
+      "board": "BRD1/BRD2",
+      "name": "40-Pin Raspberry Pi GPIO Header",
+      "mpn": "SSQ-120-03-G-D",
+      "verified_against_vendor": true,
+      "bom_line": "BOM-CONN-01 (40-pin 2.54mm Stacking Header)",
+      "category": "Board-to-Board",
+      "purpose": "Carries 5V power, GND, SPI0 (CAN: BCM 11/10/9/8 + INT 25), SPI1 (RS485: BCM 21/20/19/18 + INT 24), and debug UART.",
+      "position_mm": { "x": -10, "y": 14.0, "z": -24.5 },
+      "size_mm": { "x": 51.0, "y": 9.5, "z": 5.2 },
+      "nets": ["W2 (5V_SYS)", "W3 (SPI1_BUS)", "W4 (SPI1_CE1_RS485)", "W5 (RS485_INT_1)", "W8 (SPI0_CAN_BUS)", "W11 (DBG_UART)"],
+      "firmware_config": {
+        "boot_config": "dtparam=spi=on",
+        "can_overlay": "dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=25",
+        "rs485_overlay": "dtoverlay=sc16is752-spi1,int_pin=24"
+      },
+      "pinout": {
+        "Pin 1,17": "3V3",
+        "Pin 2,4": "5V (Power from HAT J5 or Pi USB-C)",
+        "Pin 6,9,14,20,25,30,34,39": "GND",
+        "Pin 8": "BCM 14 (UART_TXD0 - Debug Console)",
+        "Pin 10": "BCM 15 (UART_RXD0 - Debug Console)",
+        "Pin 12": "BCM 18 (SPI1 CE_1 -> SC16IS752 CS)",
+        "Pin 18": "BCM 24 (INT_1 <- SC16IS752 IRQ)",
+        "Pin 19": "BCM 10 (SPI0 MOSI_0 -> MCP2515 SI)",
+        "Pin 21": "BCM 9 (SPI0 MISO_0 <- MCP2515 SO)",
+        "Pin 22": "BCM 25 (INT_0 <- MCP2515 INT)",
+        "Pin 23": "BCM 11 (SPI0 SCLK_0 -> MCP2515 SCK)",
+        "Pin 24": "BCM 8 (SPI0 CE_0 -> MCP2515 CS)",
+        "Pin 35": "BCM 19 (SPI1 MISO_1 <- SC16IS752 SO)",
+        "Pin 38": "BCM 20 (SPI1 MOSI_1 -> SC16IS752 SI)",
+        "Pin 40": "BCM 21 (SPI1 SCLK_1 -> SC16IS752 SCLK)"
+      }
+    },
+    {
+      "ref": "J2",
+      "board": "BRD1",
+      "name": "RJ45 1000BASE-T Ethernet Port",
+      "mpn": "RPI4-RJ45-MAG",
+      "verified_against_vendor": true,
+      "bom_line": "BOM-CONN-02 (Integrated on BRD1 + Cat6 Patch Cable)",
+      "category": "Fieldbus Ethernet",
+      "purpose": "Industrial Ethernet interface carrying EtherNet/IP (TCP 44818 / UDP 2222) and Modbus TCP (TCP 502).",
+      "position_mm": { "x": 34.0, "y": 13.5, "z": 18.0 },
+      "size_mm": { "x": 21.0, "y": 13.5, "z": 16.0 },
+      "nets": ["W10 (ETH_MDI)"],
+      "firmware_config": {
+        "target_interface": "eth0",
+        "enip_tcp_port": 44818,
+        "enip_udp_port": 2222,
+        "enip_rpi_ms": 50,
+        "modbus_tcp_port_target": 502,
+        "modbus_tcp_port_sim": 5502
+      },
+      "pinout": {
+        "1": "BI_DA+ (TX+)",
+        "2": "BI_DA- (TX-)",
+        "3": "BI_DB+ (RX+)",
+        "4": "BI_DC+",
+        "5": "BI_DC-",
+        "6": "BI_DB- (RX-)",
+        "7": "BI_DD+",
+        "8": "BI_DD-"
+      }
+    },
+    {
+      "ref": "J3",
+      "board": "BRD2",
+      "name": "RS-485 3-Pin Screw Terminal",
+      "mpn": "1729131",
+      "verified_against_vendor": false,
+      "bom_line": "BOM-CONN-03 (On BRD2; 3.81mm/5.08mm Screw Terminal)",
+      "category": "Serial Fieldbus",
+      "purpose": "Isolated RS-485 bus for Modbus RTU (/dev/ttySC0, 115200 8N1, Unit ID 1) with onboard 120-ohm termination jumper.",
+      "position_mm": { "x": 18.5, "y": 26.2, "z": -18.0 },
+      "size_mm": { "x": 11.0, "y": 9.0, "z": 12.0 },
+      "nets": ["W7 (RS485_BUS)", "W6 (UART_RS485_ISO)"],
+      "firmware_config": {
+        "target_device": "/dev/ttySC0",
+        "sim_virtual_serial": "socket://127.0.0.1:15502",
+        "baud_rate": 115200,
+        "framing": "8N1 (RTU CRC-16)",
+        "modbus_unit_id": 1
+      },
+      "pinout": {
+        "1": "RS485_0_A (D+)",
+        "2": "RS485_0_B (D-)",
+        "3": "ISO_GND (Shield/Common)"
+      }
+    },
+    {
+      "ref": "J4",
+      "board": "BRD2",
+      "name": "CAN Bus 2-Pin Screw Terminal",
+      "mpn": "1729128",
+      "verified_against_vendor": false,
+      "bom_line": "BOM-CONN-04 (On BRD2; 2-Pin Screw Terminal)",
+      "category": "CAN Fieldbus (Future)",
+      "purpose": "Isolated CAN 2.0B physical port (can0, 120-ohm jumper) reserved for future CANopen extension.",
+      "position_mm": { "x": 18.5, "y": 26.2, "z": 13.0 },
+      "size_mm": { "x": 9.5, "y": 9.0, "z": 10.0 },
+      "nets": ["W9 (CAN_BUS)", "W8 (SPI0_CAN_BUS)"],
+      "firmware_config": {
+        "linux_interface": "can0 (SocketCAN)",
+        "bitrate": 500000,
+        "status": "Reserved for future CANopen extension"
+      },
+      "pinout": {
+        "1": "CAN_H",
+        "2": "CAN_L"
+      }
+    },
+    {
+      "ref": "J5",
+      "board": "BRD2",
+      "name": "8-28V DC Industrial Power Terminal",
+      "mpn": "1729128",
+      "verified_against_vendor": false,
+      "bom_line": "BOM-CONN-05 (On BRD2; 2-Pin Power Terminal)",
+      "category": "Power Input",
+      "purpose": "8-28V DC nominal 24V industrial power input feeding onboard buck converter to power HAT and Raspberry Pi.",
+      "position_mm": { "x": -38.5, "y": 26.2, "z": 0.0 },
+      "size_mm": { "x": 9.5, "y": 9.0, "z": 11.0 },
+      "nets": ["W1 (VIN_24V_PROT)", "W2 (5V_SYS)"],
+      "firmware_config": {
+        "input_voltage": "24V DC nominal (8-28V DC range)",
+        "regulated_rail": "5.0V_SYS -> J1 Pins 2,4"
+      },
+      "pinout": {
+        "1": "VIN+ (8-28V DC)",
+        "2": "GND_IN (0V)"
+      }
+    },
+    {
+      "ref": "J6",
+      "board": "BRD1",
+      "name": "USB-C Power & Serial Debug Service Port",
+      "mpn": "USB-C-RPI4-PWR",
+      "verified_against_vendor": true,
+      "bom_line": "BOM-CONN-06 (On BRD1 + USB-UART Debug Cable)",
+      "category": "Debug / Programming",
+      "purpose": "Bench 5V USB-C power & BCM 14/15 serial console / microSD OS image flashing interface.",
+      "position_mm": { "x": -34.0, "y": 8.6, "z": 24.5 },
+      "size_mm": { "x": 9.5, "y": 3.6, "z": 7.8 },
+      "nets": ["W11 (DBG_UART)"],
+      "firmware_config": {
+        "serial_console": "serial0,115200 (BCM 14 TX / BCM 15 RX)",
+        "os_flash_media": "microSD card (Raspberry Pi OS Lite 64-bit)"
+      },
+      "pinout": {
+        "USB_VBUS": "5V Bench Supply",
+        "BCM14_PIN8": "Console TX (115200 8N1)",
+        "BCM15_PIN10": "Console RX (115200 8N1)",
+        "SD_SLOT": "microSD Boot / Image Flash Slot"
+      }
+    }
+  ],
+  "leds": [
+    {
+      "ref": "LED1",
+      "name": "PWR Virtual Indicator",
+      "mpn": "VIRTUAL-INDICATOR",
+      "hardware_mounted": false,
+      "verified_against_vendor": null,
+      "category": "Virtual Indicator (Not on HAT)",
+      "color": "#22c55e",
+      "purpose": "Virtual 3D telemetry indicator (not a physical part on HAT): shows 5V/3.3V gateway runtime active.",
+      "pinout": null,
+      "position_mm": { "x": -34, "y": 23.4, "z": -20 }
+    },
+    {
+      "ref": "LED2",
+      "name": "ENIP Virtual Indicator",
+      "mpn": "VIRTUAL-INDICATOR",
+      "hardware_mounted": false,
+      "verified_against_vendor": null,
+      "category": "Virtual Indicator (Not on HAT)",
+      "color": "#3b82f6",
+      "purpose": "Virtual 3D telemetry indicator (not a physical part on HAT): shows EtherNet/IP Class 1 cyclic I/O active and healthy.",
+      "pinout": null,
+      "position_mm": { "x": -26, "y": 23.4, "z": -20 }
+    },
+    {
+      "ref": "LED3",
+      "name": "MB_TCP Virtual Indicator",
+      "mpn": "VIRTUAL-INDICATOR",
+      "hardware_mounted": false,
+      "verified_against_vendor": null,
+      "category": "Virtual Indicator (Not on HAT)",
+      "color": "#06b6d4",
+      "purpose": "Virtual 3D telemetry indicator (not a physical part on HAT): shows active Modbus TCP connection on J2.",
+      "pinout": null,
+      "position_mm": { "x": -18, "y": 23.4, "z": -20 }
+    },
+    {
+      "ref": "LED4",
+      "name": "MB_RTU Virtual Indicator",
+      "mpn": "VIRTUAL-INDICATOR",
+      "hardware_mounted": false,
+      "verified_against_vendor": null,
+      "category": "Virtual Indicator (Not on HAT)",
+      "color": "#f59e0b",
+      "purpose": "Virtual 3D telemetry indicator (not a physical part on HAT): shows active Modbus RTU frame activity on J3.",
+      "pinout": null,
+      "position_mm": { "x": -10, "y": 23.4, "z": -20 }
+    },
+    {
+      "ref": "LED5",
+      "name": "FAULT / Stale Virtual Indicator",
+      "mpn": "VIRTUAL-INDICATOR",
+      "hardware_mounted": false,
+      "verified_against_vendor": null,
+      "category": "Virtual Indicator (Not on HAT)",
+      "color": "#ef4444",
+      "purpose": "Virtual 3D telemetry indicator (not a physical part on HAT): lights red on link loss, stale data, restart hold, or job fault.",
+      "pinout": null,
+      "position_mm": { "x": -2, "y": 23.4, "z": -20 }
+    }
+  ],
+  "wiring": [
+    { "id": "W1", "from": "J5.1 (VIN+ 24V)", "to": "U7.3 (Buck VIN via D2/Fuse)", "net": "VIN_24V_PROT", "signal": "Power 8-28V DC" },
+    { "id": "W2", "from": "U7 (5V Out)", "to": "J1.2,4 (Pi 40-pin 5V)", "net": "5V_SYS", "signal": "Regulated 5.0V" },
+    { "id": "W3", "from": "J1.35,38,40 (SPI1 BCM 19,20,21)", "to": "U3 (SC16IS752 MISO/MOSI/SCLK)", "net": "SPI1_BUS", "signal": "SPI1 RS-485 Bridge Bus" },
+    { "id": "W4", "from": "J1.12 (BCM 18 CE_1)", "to": "U3.CS (SC16IS752)", "net": "SPI1_CE1_RS485", "signal": "RS-485 Bridge CS" },
+    { "id": "W5", "from": "J1.18 (BCM 24 INT_1)", "to": "U3.IRQ (SC16IS752)", "net": "RS485_INT_1", "signal": "RS-485 UART Interrupt" },
+    { "id": "W6", "from": "U3 (TXA/RXA, RTSA)", "to": "U8 & U10 (ADUM1201ARZ Isolators) -> U4 (SP3485 DI/RO/DE/RE)", "net": "UART_RS485_ISO", "signal": "Isolated UART & Direction to RS-485" },
+    { "id": "W7", "from": "U4.6,7 (A, B)", "to": "J3.1,2 (via D1 TVS)", "net": "RS485_BUS", "signal": "RS-485 Differential Pair" },
+    { "id": "W8", "from": "J1.19,21,23,24,22 (SPI0 BCM 10,9,11,8,25)", "to": "U5 (MCP2515)", "net": "SPI0_CAN_BUS", "signal": "CAN Controller SPI0 + INT_0" },
+    { "id": "W9", "from": "U5 (TXCAN/RXCAN) -> U9 (ADUM1201ARZ) -> U6.7,6 (CANH, CANL)", "to": "J4.1,2", "net": "CAN_BUS", "signal": "Isolated CAN Differential Pair" },
+    { "id": "W10", "from": "U1 (RGMII)", "to": "U2 (BCM54213PE) -> J2 (RJ45)", "net": "ETH_MDI", "signal": "1000BASE-T Ethernet" },
+    { "id": "W11", "from": "J1.8,10 (BCM 14/15)", "to": "J6 (Debug Console)", "net": "DBG_UART", "signal": "Linux Serial Console" }
+  ],
+  "data_mapping": {
+    "description": "Unified 16-word (32-byte) bridge map shared across EtherNet/IP Class 1 Assemblies, Modbus TCP, and Modbus RTU.",
+    "word_format": "uint16_le",
+    "enip_assemblies": {
+      "config_instance": 1,
+      "o_to_t_command_instance": 150,
+      "o_to_t_size_bytes": 16,
+      "t_to_o_status_instance": 100,
+      "t_to_o_size_bytes": 16
+    },
+    "modbus_unit_id": 1,
+    "registers": [
+      { "hr_addr": 0, "direction": "CMD_TO_DEVICE", "enip_asm": 150, "byte_offset": 0, "name": "cmd_seq", "type": "uint16", "notes": "Non-zero monotonic command sequence; prevents replay after reconnect or restart" },
+      { "hr_addr": 1, "direction": "CMD_TO_DEVICE", "enip_asm": 150, "byte_offset": 2, "name": "job_id", "type": "uint16", "notes": "Job identifier (1..65535)" },
+      { "hr_addr": 2, "direction": "CMD_TO_DEVICE", "enip_asm": 150, "byte_offset": 4, "name": "job_op", "type": "uint16", "notes": "1=PICK_PLACE, 2=HOME, 3=FORCE_FAULT" },
+      { "hr_addr": 3, "direction": "CMD_TO_DEVICE", "enip_asm": 150, "byte_offset": 6, "name": "param_speed", "type": "uint16", "notes": "Speed setting (mm/s)" },
+      { "hr_addr": 4, "direction": "CMD_TO_DEVICE", "enip_asm": 150, "byte_offset": 8, "name": "param_x", "type": "uint16", "notes": "Target X (0.1 mm)" },
+      { "hr_addr": 5, "direction": "CMD_TO_DEVICE", "enip_asm": 150, "byte_offset": 10, "name": "param_y", "type": "uint16", "notes": "Target Y (0.1 mm)" },
+      { "hr_addr": 6, "direction": "CMD_TO_DEVICE", "enip_asm": 150, "byte_offset": 12, "name": "param_z", "type": "uint16", "notes": "Target Z (0.1 mm)" },
+      { "hr_addr": 7, "direction": "CMD_TO_DEVICE", "enip_asm": 150, "byte_offset": 14, "name": "cmd_heartbeat", "type": "uint16", "notes": "Rolling controller heartbeat" },
+      { "hr_addr": 8, "direction": "STATUS_FROM_DEVICE", "enip_asm": 100, "byte_offset": 0, "name": "ack_seq", "type": "uint16", "notes": "Last acknowledged cmd_seq" },
+      { "hr_addr": 9, "direction": "STATUS_FROM_DEVICE", "enip_asm": 100, "byte_offset": 2, "name": "ack_job_id", "type": "uint16", "notes": "Last acknowledged job_id" },
+      { "hr_addr": 10, "direction": "STATUS_FROM_DEVICE", "enip_asm": 100, "byte_offset": 4, "name": "job_state", "type": "uint16", "notes": "0=IDLE, 1=ACK, 2=BUSY, 3=COMPLETE, 4=FAULT" },
+      { "hr_addr": 11, "direction": "STATUS_FROM_DEVICE", "enip_asm": 100, "byte_offset": 6, "name": "progress_pct", "type": "uint16", "notes": "0..100" },
+      { "hr_addr": 12, "direction": "STATUS_FROM_DEVICE", "enip_asm": 100, "byte_offset": 8, "name": "fault_code", "type": "uint16", "notes": "0=NONE, 1=JOB_FAULT, 2=ENIP_LOSS, 3=MB_TCP_LOSS, 4=MB_RTU_LOSS, 5=STALE" },
+      { "hr_addr": 13, "direction": "STATUS_FROM_DEVICE", "enip_asm": 100, "byte_offset": 10, "name": "stale_flags", "type": "uint16", "notes": "bit0=enip_stale, bit1=mbtcp_stale, bit2=mbrtu_stale, bit3=restart_hold" },
+      { "hr_addr": 14, "direction": "STATUS_FROM_DEVICE", "enip_asm": 100, "byte_offset": 12, "name": "actual_x", "type": "uint16", "notes": "Actual X feedback (0.1 mm)" },
+      { "hr_addr": 15, "direction": "STATUS_FROM_DEVICE", "enip_asm": 100, "byte_offset": 14, "name": "status_heartbeat", "type": "uint16", "notes": "Rolling device heartbeat" }
+    ]
+  },
+  "config": {
+    "simulation": {
+      "enip_adapter_ip": "127.0.0.2",
+      "enip_tcp_port": 44818,
+      "enip_udp_port": 2222,
+      "enip_rpi_ms": 50,
+      "modbus_tcp_host": "127.0.0.1",
+      "modbus_tcp_port": 5502,
+      "modbus_rtu_port": "socket://127.0.0.1:15502",
+      "modbus_rtu_baud": 115200,
+      "stale_timeout_ms": 500,
+      "websocket_host": "127.0.0.1",
+      "websocket_port": 8765,
+      "http_port": 8080,
+      "state_file": "data/gateway_state.json",
+      "log_file": "logs/gateway_events.jsonl"
+    },
+    "target_pi4": {
+      "eth_interface": "eth0",
+      "enip_scanner_target_ip": "192.168.1.50",
+      "enip_tcp_port": 44818,
+      "enip_udp_port": 2222,
+      "modbus_tcp_target_host": "127.0.0.1",
+      "modbus_tcp_port": 502,
+      "modbus_rtu_port": "/dev/ttySC0",
+      "modbus_rtu_baud": 115200,
+      "can_interface": "can0",
+      "state_file": "/var/lib/terafac-gateway/gateway_state.json"
+    }
+  }
+}

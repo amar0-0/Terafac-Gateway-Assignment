@@ -1,0 +1,15 @@
+[Unit]
+Description=Terafac Robotics Communication Gateway (EtherNet/IP <-> Modbus TCP/RTU)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/terafac-gateway
+ExecStart=/opt/terafac-gateway/.venv/bin/python /opt/terafac-gateway/target/pi4/gateway_service.py --mode enip_adapter_modbus_rtu
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
